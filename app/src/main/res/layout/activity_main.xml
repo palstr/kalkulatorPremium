@@ -19,6 +19,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:ems="10"
+        android:text="0"
         android:inputType="number" />
 
     <RadioGroup
@@ -29,38 +30,59 @@
             android:id="@+id/radioButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Suma cyfr w liczbie" />
+            android:text="(1) Suma cyfr w liczbie" />
 
         <RadioButton
             android:id="@+id/radioButton2"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Silnia liczby" />
+            android:text="(1) Silnia liczby" />
 
         <RadioButton
             android:id="@+id/radioButton3"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Ile dzielników ma liczba?" />
+            android:text="(1) Ile dzielników ma liczba?" />
 
         <RadioButton
             android:id="@+id/radioButton4"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Na czynniki pierwsze" />
+            android:text="(1) Na czynniki pierwsze" />
 
         <RadioButton
             android:id="@+id/radioButton5"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Czy jest liczbą pierwszą?" />
+            android:text="(1) Czy jest liczbą pierwszą?" />
 
         <RadioButton
             android:id="@+id/radioButton6"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Sito Eratostenesa" />
+            android:text="(1) Sito Eratostenesa" />
     </RadioGroup>
+
+    <TextView
+        android:id="@+id/textView2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="20dp"
+        android:text="Wpisz liczbę 2" />
+
+    <EditText
+        android:id="@+id/editTextNumber2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ems="10"
+        android:text="0"
+        android:inputType="number" />
+
+    <Spinner
+        android:id="@+id/spinner"
+        android:entries="@array/opcje"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
 
     <Button
         android:id="@+id/button"

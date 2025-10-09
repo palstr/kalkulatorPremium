@@ -1,3 +1,11 @@
 <resources>
     <string name="app_name">preKalkupkator</string>
+
+    <string-array name="opcje">
+        <item>-</item>
+        <item>(2) Algorytm Euklidesa (NWD)</item>
+        <item>(2) Algorytm Euklidesa (NWW)</item>
+        <item>(2) Potęgowanie elementarne</item>
+        <item>(2) Szybkie potęgowanie</item>
+    </string-array>
 </resources>

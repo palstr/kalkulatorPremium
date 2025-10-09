@@ -4,9 +4,11 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.os.Bundle;
 import android.view.View;
+import android.widget.AdapterView;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.RadioButton;
+import android.widget.Spinner;
 import android.widget.TextView;
 
 import java.util.ArrayList;
@@ -21,6 +23,10 @@ public class MainActivity extends AppCompatActivity {
     private RadioButton radioCzynniki;
     private RadioButton radioCzyPierwsza;
     private RadioButton radioSito;
+
+    private EditText editTextLiczba2;
+
+    private Spinner spinnerOpcja;
 
     private Button buttonOblicz;
 
@@ -43,6 +49,10 @@ public class MainActivity extends AppCompatActivity {
         radioCzyPierwsza = findViewById(R.id.radioButton5);
         radioSito = findViewById(R.id.radioButton6);
 
+        editTextLiczba2 = findViewById(R.id.editTextNumber2);
+
+        spinnerOpcja = findViewById(R.id.spinner);
+
         buttonOblicz = findViewById(R.id.button);
 
         textViewWynik = findViewById(R.id.textView);
@@ -53,63 +63,34 @@ public class MainActivity extends AppCompatActivity {
         buttonOblicz.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+
                 // String liczbaTekst = editTextLiczba.getText().toString();
                 int liczbaNumer = Integer.parseInt(editTextLiczba.getText().toString());
 
                 if(radioSumaCyfr.isChecked()){
-                    int wynik = 0;
-
-                    while(liczbaNumer!=0){
-                        wynik+=liczbaNumer%10;
-                        liczbaNumer/=10;
-                    }
-
-                    /*
-                    int a;
-                    for (int i = 0; i < liczbaTekst.length(); i++) {
-                        a = Integer.parseInt(""+liczbaTekst.charAt(i));
-                        wynik+=a;
-                    }
-                    */
+                    int wynik = sumaCyfr(liczbaNumer);
 
                     textViewWynik.setText("Wynik: " + wynik);
                 }
+
                 else if(radioSilnia.isChecked()){
-                    int wynik = 1;
-
-                    for (int i = 1; i <= liczbaNumer ; i++) {
-                        wynik*=i;
-                    }
+                    int wynik = silniaLiczby(liczbaNumer);
 
                     textViewWynik.setText("Wynik: " + wynik);
                 }
-                else if(radioDzielniki.isChecked()){
-                    int wynik = 0;
 
-                    for (int i = 1; i <= liczbaNumer ; i++) {
-                        if(liczbaNumer%i==0){
-                            wynik++;
-                        }
-                    }
+                else if(radioDzielniki.isChecked()){
+                    int wynik = ileDzielnikow(liczbaNumer);
 
                     textViewWynik.setText("Ta liczba ma " + wynik + " dzielników.");
                 }
-                else if(radioCzynniki.isChecked()){
-                    czynnikiPierwsze.clear();
 
-                    int dzielnik = 2;
-                    while(liczbaNumer>1){
-                        if(liczbaNumer%dzielnik == 0){
-                            czynnikiPierwsze.add(dzielnik);
-                            liczbaNumer/=dzielnik;
-                        }
-                        else{
-                            dzielnik++;
-                        }
-                    }
+                else if(radioCzynniki.isChecked()){
+                    czynnikiPierwsze(liczbaNumer);
 
                     textViewWynik.setText(czynnikiPierwsze.toString());
                 }
+
                 else if(radioCzyPierwsza.isChecked()){
                     if(czyPierwsza(liczbaNumer)){
                         textViewWynik.setText("Tak, to liczba pierwsza.");
@@ -118,36 +99,171 @@ public class MainActivity extends AppCompatActivity {
                         textViewWynik.setText("Nie, to nie liczba pierwsza.");
                     }
                 }
+
                 else if(radioSito.isChecked()){
-                    czyLiczbaPierwsza.clear();
-
-                    int wynik = 0;
-
-                    czyLiczbaPierwsza.add(false);
-                    czyLiczbaPierwsza.add(false);
-
-                    for (int i = 2; i < liczbaNumer; i++) {
-                        czyLiczbaPierwsza.add(czyPierwsza(i));
-                    }
-
-                    for (int i = 0; i < czyLiczbaPierwsza.size(); i++) {
-                        if(czyLiczbaPierwsza.get(i).equals(true)){
-                            wynik++;
-                        }
-                    }
+                    int wynik = sitoEratostenesa(liczbaNumer);
 
                     textViewWynik.setText("Istnieje " + wynik + " liczb pierwszych mniejszych od tej liczby.");
                 }
+
+                int ktory = spinnerOpcja.getSelectedItemPosition();
+                int liczbaNumer2 = Integer.parseInt(editTextLiczba2.getText().toString());
+
+                if(ktory == 0){
+
+                }
+
+                else if(ktory == 1){
+                    int wynik = algorytmEuklidesaNWD(liczbaNumer, liczbaNumer2);
+
+                    textViewWynik.setText("NWD wynsi " + wynik);
+                }
+
+                else if(ktory == 2){
+                    int wynik = algorytmnEuklidesaNWW(liczbaNumer, liczbaNumer2);
+
+                    textViewWynik.setText("NWW wynosi " + wynik);
+                }
+
+                else if(ktory == 3){
+                    int wynik = potegowanieElementarne(liczbaNumer, liczbaNumer2);
+
+                    textViewWynik.setText("Wynik: " + wynik);
+                }
+
+
             }
         });
     }
 
-    public boolean czyPierwsza(int n){
-        for (int i = 2; i < n; i++) {
-            if(n%i == 0){
+    public int sumaCyfr(int c){
+        int wynik = 0;
+
+        while(c!=0){
+            wynik+=c%10;
+            c/=10;
+        }
+
+        return wynik;
+    }
+
+    public int silniaLiczby(int d){
+        int wynik = 1;
+
+        for (int i = 1; i <= d ; i++) {
+            wynik*=i;
+        }
+
+        return wynik;
+    }
+
+    public int ileDzielnikow(int e){
+        int wynik = 0;
+
+        for (int i = 1; i <= e ; i++) {
+            if(e%i==0){
+                wynik++;
+            }
+        }
+
+        return wynik;
+    }
+
+    public void czynnikiPierwsze(int f){
+        czynnikiPierwsze.clear();
+
+        int dzielnik = 2;
+        while(f>1){
+            if(f%dzielnik == 0){
+                czynnikiPierwsze.add(dzielnik);
+                f/=dzielnik;
+            }
+            else{
+                dzielnik++;
+            }
+        }
+    }
+
+    public boolean czyPierwsza(int g){
+        for (int i = 2; i < g; i++) {
+            if(g%i == 0){
                 return false;
             }
         }
         return true;
+    }
+
+    public int sitoEratostenesa(int h){
+        czyLiczbaPierwsza.clear();
+
+        int wynik = 0;
+
+        czyLiczbaPierwsza.add(false);
+        czyLiczbaPierwsza.add(false);
+
+        for (int i = 2; i <= h; i++) {
+            czyLiczbaPierwsza.add(true);
+        }
+
+        for (int i = 0; i < czyLiczbaPierwsza.size()-1; i++) {
+            if(czyLiczbaPierwsza.get(i) == true){
+                wynik++;
+                for (int j = 2*i; j < czyLiczbaPierwsza.size()-1; j+=i) {
+                    if(czyLiczbaPierwsza.get(j) == true){
+                        czyLiczbaPierwsza.set(j, false);
+                    }
+                }
+            }
+        }
+
+        return wynik;
+    }
+
+    public int algorytmEuklidesaNWD(int liczba1, int liczba2){
+
+        while(liczba1!=liczba2){
+            if(liczba1>liczba2){
+                liczba1 -= liczba2;
+            }
+            else{
+                liczba2 -= liczba1;
+            }
+        }
+
+        return liczba1;
+    }
+
+    public int algorytmnEuklidesaNWW(int liczba1, int liczba2){
+        int wynik = (liczba1*liczba2)/algorytmEuklidesaNWD(liczba1, liczba2);
+
+        return wynik;
+    }
+
+    public int potegowanieElementarne(int podstawa, int wykladnik){
+        int wynik = 1;
+
+        for (int i = 0; i < wykladnik ; i++) {
+            wynik *= podstawa;
+        }
+
+        return wynik;
+    }
+
+    public int szybkiePotegowanie(int podstawa, int wykladnik){
+        int wynik = 1;
+
+        return wynik;
+    }
+
+    public double pierwiastekZLiczby(int liczba, double dokladnosc){
+        double wynik = 1;
+        double drugibok = liczba;
+
+        while(Math.abs(wynik - drugibok) > dokladnosc){
+            wynik+= dokladnosc;
+            drugibok = liczba/wynik;
+        }
+
+        return wynik;
     }
 }
